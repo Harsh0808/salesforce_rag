@@ -1,0 +1,12 @@
+services:
+  rag:
+    build: .
+    container_name: salesforce-rag
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./vector_store:/vector_store
+    command: ["tail", "-f", "/dev/null"]
+    stdin_open: true
+    tty: true

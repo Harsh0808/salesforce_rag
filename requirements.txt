@@ -1,0 +1,7 @@
+requests
+beautifulsoup4
+faiss-cpu
+numpy
+python-dotenv
+openai
+google-genai
