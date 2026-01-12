@@ -16,4 +16,4 @@ COPY scripts ./scripts
 
 RUN mkdir -p /app/vector_store
 
-CMD ["python", "-m", "app.main"]
+CMD ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "10000"]

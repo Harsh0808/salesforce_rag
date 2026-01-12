@@ -2,10 +2,14 @@ from app.embeddings.embedder import embed_texts
 from app.retrieval.retriever import Retriever
 from app.llm.client import generate_answer
 
+# Load once at startup
+retriever = Retriever()
+
+with open("app/prompts/system.txt", "r", encoding="utf-8") as f:
+    SYSTEM_PROMPT = f.read()
+
 
 def ask(question: str) -> str:
-    retriever = Retriever()
-
     q_embedding = embed_texts([question])[0]
     chunks = retriever.search(q_embedding)
 
@@ -13,24 +17,4 @@ def ask(question: str) -> str:
         return "I don't know."
 
     context = "\n\n".join(c["content"] for c in chunks)
-
-    with open("app/prompts/system.txt") as f:
-        system_prompt = f.read()
-
-    return generate_answer(system_prompt, context, question)
-
-
-def main():
-    print("Ask a Salesforce question (or 'exit'):")
-
-    while True:
-        question = input("> ").strip()
-        if question.lower() == "exit":
-            break
-
-        answer = ask(question)
-        print("\nAnswer:\n", answer)
-
-
-if __name__ == "__main__":
-    main()
+    return generate_answer(SYSTEM_PROMPT, context, question)
