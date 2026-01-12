@@ -11,9 +11,13 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app ./app
-COPY scripts ./scripts
+# Copy application code
+COPY app /app/app
+COPY scripts /app/scripts
 
-RUN mkdir -p /app/vector_store
+# 🔑 COPY THE PRE-INGESTED VECTOR STORE
+COPY vector_store /vector_store
+
+EXPOSE 10000
 
 CMD ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "10000"]
